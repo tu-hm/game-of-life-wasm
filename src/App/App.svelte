@@ -2,10 +2,10 @@
   import { onMount } from 'svelte';
   import { Game } from '$lib/game/game.svelte';
   import { Camera } from '$lib/view/camera.svelte';
-  import AppHeader from '$lib/components/AppHeader.svelte';
-  import GameCanvas from '$lib/components/GameCanvas.svelte';
-  import ControlPanel from '$lib/components/ControlPanel.svelte';
-  import StatsBar from '$lib/components/StatsBar.svelte';
+  import AppHeader from '$lib/components/AppHeader/AppHeader.svelte';
+  import GameCanvas from '$lib/components/GameCanvas/GameCanvas.svelte';
+  import ControlPanel from '$lib/components/ControlPanel/ControlPanel.svelte';
+  import StatsBar from '$lib/components/StatsBar/StatsBar.svelte';
 
   const game = new Game();
   const camera = new Camera();
@@ -21,7 +21,7 @@
   });
 </script>
 
-<main>
+<main class="app">
   <div class="top">
     <AppHeader running={game.running} />
     <StatsBar
@@ -52,10 +52,6 @@
   </div>
 </main>
 
-<style>
-  main { display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; }
-  .top, .bottom { display: grid; gap: 0.5rem; padding: 0.75rem 1rem; background: #0f1115; }
-  .top { border-bottom: 1px solid #21262d; }
-  .bottom { border-top: 1px solid #21262d; }
-  .board { min-height: 0; }
+<style lang="scss">
+  @use './App.scss';
 </style>

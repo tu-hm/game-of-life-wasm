@@ -1,7 +1,7 @@
 <script lang="ts">
   import { SIMULATION } from '$lib/config';
-  import Button from './ui/Button.svelte';
-  import RangeSlider from './ui/RangeSlider.svelte';
+  import Button from '../ui/Button/Button.svelte';
+  import RangeSlider from '../ui/RangeSlider/RangeSlider.svelte';
 
   interface Props {
     ready: boolean;
@@ -28,7 +28,7 @@
   }: Props = $props();
 </script>
 
-<div class="controls">
+<div class="control-panel">
   <div class="group">
     <Button onclick={onToggleRunning} disabled={!ready}>{running ? 'Pause' : 'Play'}</Button>
     <Button onclick={onStep} disabled={!ready || running}>Step</Button>
@@ -42,7 +42,6 @@
   <RangeSlider label="Speed {fps} fps" bind:value={fps} min={SIMULATION.minFps} max={SIMULATION.maxFps} />
 </div>
 
-<style>
-  .controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; justify-content: center; }
-  .group { display: flex; gap: 0.5rem; }
+<style lang="scss">
+  @use './ControlPanel.scss';
 </style>

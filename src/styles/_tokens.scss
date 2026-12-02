@@ -1,0 +1,15 @@
+// Design tokens shared by all components: `@use 'tokens' as *;`
+// (resolved through `loadPaths` in vite.config.ts). Canvas colors live in $lib/config.ts.
+
+$color-bg: #0f1115;
+$color-text: #e6e6e6;
+$color-text-muted: #8b949e;
+$color-surface: #1f2430;
+$color-surface-hover: #2a3140;
+$color-border: #21262d;
+$color-border-strong: #333a48;
+$color-success-bg: #1b3a24;
+$color-success: #7ee787;
+
+$radius: 6px;
+$radius-pill: 999px;

@@ -10,6 +10,11 @@ export default defineConfig({
       $wasm: fileURLToPath(new URL('./wasm/pkg', import.meta.url)),
     },
   },
+  css: {
+    preprocessorOptions: {
+      scss: { loadPaths: [fileURLToPath(new URL('./src/styles', import.meta.url))] },
+    },
+  },
   server: {
     watch: { ignored: ['**/wasm/target/**'] },
   },

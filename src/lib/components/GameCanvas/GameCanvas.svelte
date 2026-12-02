@@ -41,19 +41,10 @@
   );
 </script>
 
-<div class="viewport" bind:clientWidth={width} bind:clientHeight={height}>
-  <canvas bind:this={canvas}></canvas>
+<div class="game-canvas" bind:clientWidth={width} bind:clientHeight={height}>
+  <canvas class="canvas" bind:this={canvas}></canvas>
 </div>
 
-<style>
-  .viewport { position: relative; width: 100%; height: 100%; overflow: hidden; }
-  canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    cursor: crosshair;
-    touch-action: none;
-  }
-  canvas:active { cursor: grabbing; }
+<style lang="scss">
+  @use './GameCanvas.scss';
 </style>

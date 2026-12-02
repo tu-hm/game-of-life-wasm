@@ -58,8 +58,12 @@ visible area, **Fit** zooms to all live cells, and **Reset view** returns to the
 ```
 src/
 ├── main.ts                     # entry: mounts App, loads global CSS
-├── App.svelte                  # root: creates Game + Camera, wires them to components
-├── styles/global.css           # base styles only
+├── App/                        # root: creates Game + Camera, wires them to components
+│   ├── App.svelte
+│   └── App.scss
+├── styles/
+│   ├── global.scss             # base styles only
+│   └── _tokens.scss            # SCSS variables (colors, radii): `@use 'tokens' as *;`
 └── lib/                        # import as `$lib/...`
     ├── config.ts               # colors, zoom limits, fps, seed: all constants
     ├── geometry.ts             # shared Point / CellRect types
@@ -70,14 +74,15 @@ src/
     │   ├── grid-renderer.ts    # draws a viewport frame onto a canvas
     │   └── color.ts            # #rrggbb → RGBA u32 for wasm
     ├── input/pan-zoom.ts       # pointer/wheel/pinch → pan, zoom, tap callbacks
-    └── components/
-        ├── AppHeader.svelte
-        ├── GameCanvas.svelte   # glues camera + renderer + input to the game
-        ├── ControlPanel.svelte # Play/Step/Random/Clear, Fit/Reset view, speed
-        ├── StatsBar.svelte     # generation, population, chunks, tick ms, zoom
+    └── components/             # one folder per component: Name/Name.svelte + Name/Name.scss
+        ├── AppHeader/
+        ├── GameCanvas/         # glues camera + renderer + input to the game
+        ├── ControlPanel/       # Play/Step/Random/Clear, Fit/Reset view, speed
+        ├── StatsBar/           # generation, population, chunks, tick ms, zoom
         └── ui/                 # generic, app-agnostic building blocks
-            ├── Button.svelte
-            └── RangeSlider.svelte
+            ├── Button/
+            └── RangeSlider/
+
 wasm/src/
 ├── lib.rs                      # #[wasm_bindgen] facade only
 ├── world.rs                    # sparse World: set/get, tick, bounds, viewport render
@@ -85,6 +90,14 @@ wasm/src/
 ├── chunk_map.rs                # ChunkKey + fast hasher
 └── rng.rs                      # xorshift for randomize
 ```
+
+Each component's styles live in its `.scss` file and are pulled into the component with
+`<style lang="scss">@use './Name.scss';</style>`, so they stay scoped to that component.
+Shared variables come from `src/styles/_tokens.scss` (on the Sass load path via `vite.config.ts`).
+Styles use plain class names, not bare element selectors. Each component has one root class
+named after it (`.stats-bar`), and its parts get short, descriptive names nested inside it in the
+SCSS (`.label`, `.value`). States are extra classes, e.g. `.badge.running`. Svelte scopes styles
+per component, so the same short name can be reused in different components.
 
 ### Dependency rules
 `components → game / view → wasm`, with `config`, `geometry` and `render` usable from anywhere.

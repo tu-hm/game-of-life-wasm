@@ -1,0 +1,24 @@
+@use 'tokens' as *;
+
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  font-size: 0.85rem;
+
+  .stat {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .label {
+    color: $color-text-muted;
+  }
+
+  .value {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,0 +1,34 @@
+@use 'tokens' as *;
+
+.app-header {
+  text-align: center;
+
+  .title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .badge {
+    padding: 0.1rem 0.45rem;
+    border-radius: $radius-pill;
+    background: $color-surface;
+    color: $color-text-muted;
+    font-size: 0.7rem;
+    font-weight: 500;
+
+    &.running {
+      background: $color-success-bg;
+      color: $color-success;
+    }
+  }
+
+  .subtitle {
+    margin: 0.15rem 0 0;
+    color: $color-text-muted;
+    font-size: 0.85rem;
+  }
+}
